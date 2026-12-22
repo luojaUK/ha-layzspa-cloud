@@ -45,7 +45,7 @@ class LayZSpaClimate(LayZSpaEntity, ClimateEntity):
         return self._int("temperature_unit") != 0
 
     @property
-    def temperature_unit(self) -> str:
+    def native_temperature_unit(self) -> str:
         return UnitOfTemperature.CELSIUS if self._celsius else UnitOfTemperature.FAHRENHEIT
 
     @property
@@ -57,11 +57,11 @@ class LayZSpaClimate(LayZSpaEntity, ClimateEntity):
         return MAX_TEMP_C if self._celsius else MAX_TEMP_F
 
     @property
-    def current_temperature(self) -> float | None:
+    def native_current_temperature(self) -> float | None:
         return self._int("water_temperature")
 
     @property
-    def target_temperature(self) -> float | None:
+    def native_target_temperature(self) -> float | None:
         return self._int("temperature_setting")
 
     @property
