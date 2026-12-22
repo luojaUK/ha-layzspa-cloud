@@ -1,0 +1,51 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Lay-Z-Spa WiFi app account",
+        "description": "Sign in with the email and password you use in the Lay-Z-Spa WiFi app. Your password is not stored.",
+        "data": { "email": "Email", "password": "Password" }
+      },
+      "reauth_confirm": {
+        "title": "Sign in to Lay-Z-Spa again",
+        "description": "The Lay-Z-Spa login for {email} stopped working. Enter the password again.",
+        "data": { "password": "Password" }
+      }
+    },
+    "error": {
+      "invalid_auth": "Email or password not accepted.",
+      "cannot_connect": "Couldn't reach the Lay-Z-Spa servers.",
+      "unsupported": "Signed in, but this account has no spa on the Lay-Z-Spa/Bestway smarthub service.",
+      "unknown": "Unexpected error, see the log."
+    },
+    "abort": {
+      "already_configured": "This spa is already set up.",
+      "reauth_successful": "Signed in again."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "online": { "name": "Online" },
+      "at_temperature": { "name": "At target temperature" }
+    },
+    "sensor": {
+      "water_temperature": { "name": "Water temperature" },
+      "heater_status": {
+        "name": "Heater status",
+        "state": {
+          "off": "Off",
+          "starting": "Starting",
+          "heating": "Heating",
+          "holding": "Holding temperature",
+          "frost_protection": "Frost protection"
+        }
+      },
+      "error_code": { "name": "Error code" }
+    },
+    "switch": {
+      "power": { "name": "Power" },
+      "filter": { "name": "Filter" },
+      "bubbles": { "name": "Bubbles" }
+    }
+  }
+}
